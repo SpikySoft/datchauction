@@ -10,14 +10,12 @@
   <packaging>war</packaging>
 
   <name>datch-auction</name>
-  <!-- FIXME change it to the project's website -->
-  <url>http://www.example.com</url>
 
   <properties>
     <failOnMissingWebXml>false</failOnMissingWebXml>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <maven.compiler.source>1.7</maven.compiler.source>
-    <maven.compiler.target>1.7</maven.compiler.target>
+    <maven.compiler.source>8</maven.compiler.source>
+    <maven.compiler.target>8</maven.compiler.target>
     <websockets.version>5.1.9.RELEASE</websockets.version>
     <javax.websocket-api.version>1.1</javax.websocket-api.version>
   </properties>
@@ -95,6 +93,7 @@
           <groupId>javax</groupId>
           <artifactId>javaee-api</artifactId>
           <version>8.0.1</version>
+          <scope>provided</scope>
       </dependency>
   </dependencies>
 
