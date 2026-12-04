@@ -1,2 +1,12 @@
 target/
-.*
+*.class
+*.jar
+*.war
+*.iml
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+.env
+.env.*

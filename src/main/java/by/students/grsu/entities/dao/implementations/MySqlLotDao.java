@@ -71,11 +71,6 @@ public class MySqlLotDao implements LotDao {
         template.execute("DELETE FROM lots WHERE id=" + id);
     }
 
-//    @Override
-//    public void deleteLotsByAuction(int auctionId) {
-//        template.update("UPDATE lots SET lotName='<empty>',startPrice=0,minPrice=0,status='<empty>',auctionId=0 WHERE auctionId=" + auctionId);
-//    }
-
     @Override
     public void setStatusByLotId(int id, String status) throws Exception {
         if (template.update("UPDATE lots SET status='" + status + "', auctionId=0 WHERE id=" + id) == 0) {
@@ -115,7 +110,6 @@ public class MySqlLotDao implements LotDao {
 
     @Override
     public List<Lot> getLotsBySearch(String substr) {
-        //return template.query("SELECT * FROM lots LEFT OUTER JOIN items ON lots.id=items.lotId WHERE MATCH (lotName) AGAINST ('" + substr + "') ORDER BY id", lotListWithItemsExtractor);
         return template.query("SELECT * FROM lots WHERE MATCH (lotName) AGAINST ('" + substr + "') ORDER BY id", lotListWithoutItemsExtractor);
     }
 
@@ -128,11 +122,6 @@ public class MySqlLotDao implements LotDao {
 
     @Override
     public List<Lot> getLotsBySeller(String username) {
-        return template.query("select * from lots inner join soldLots on lots.id = soldlots.lotId where seller = '" + username + "'", lotListWithoutItemsExtractor);
+        return template.query("select * from lots inner join soldLots on lots.id = soldLots.lotId where seller = '" + username + "'", lotListWithoutItemsExtractor);
     }
-
-//    @Override
-//    public List<Lot> getRegisteredLots() {
-//        return template.query("SELECT * FROM lots LEFT OUTER JOIN items ON lots.id=items.lotId WHERE status='registered'", lotListWithItemsExtractor);
-//    }
 }

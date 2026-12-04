@@ -19,11 +19,9 @@ public class DefaultAuctionService implements AuctionFollower, AuctionService {
     private ItemService itemService;
     private LotService lotService;
     private AuctionPlatformObserver auctionPlatformObserver;
-    public DefaultAuctionService(AuctionDao auctionDao, ItemService itemService/*, LotService lotService*/){
+    public DefaultAuctionService(AuctionDao auctionDao, ItemService itemService){
         this.auctionDao = auctionDao;
         this.itemService = itemService;
-        //this.itemService = itemService;
-        //this.lotService = lotService;
     }
 
     @Override
@@ -56,29 +54,6 @@ public class DefaultAuctionService implements AuctionFollower, AuctionService {
             System.out.println(e.getMessage());
         }
     }
-//    public void setAuctionDisabled(int id){
-//        try {
-//
-//            auctionDao.setStatus(id, AuctionStatus.Disabled.toString());
-//            auctionPlatformObserver.auctionsChanged();
-//        } catch (Exception e) {
-//            System.out.println(e.getMessage());
-//        }
-//    }
-//    public void setAuctionActive(int id){
-//        try {
-//            auctionDao.setStatus(id, AuctionStatus.Active.toString());
-//        } catch (Exception e) {
-//            System.out.println(e.getMessage());
-//        }
-//    }
-//    public void setAuctionDone(int id){
-//        try {
-//            auctionDao.setStatus(id, AuctionStatus.Done.toString());
-//        } catch (Exception e) {
-//            System.out.println(e.getMessage());
-//        }
-//    }
     @Override
     public void addLot(int auctionId) throws Exception {
         Auction auction = auctionDao.getAuctionById(auctionId);
@@ -113,26 +88,6 @@ public class DefaultAuctionService implements AuctionFollower, AuctionService {
         }
         return list;
     }
-//    public List<AuctionInfo> getDoneAuctions(){
-//        List<AuctionInfo> list = new ArrayList<AuctionInfo>();
-//        try {
-//            for(Auction auction : auctionDao.getAuctionsByStatus("done"))
-//                list.add(auction);
-//        } catch (Exception e) {
-//            System.out.println(e.getMessage());
-//        }
-//        return list;
-//    }
-//    public List<AuctionInfo> getDisabledAuctions(){
-//        List<AuctionInfo> list = new ArrayList<AuctionInfo>();
-//        try {
-//            for(Auction auction : auctionDao.getAuctionsByStatus("disabled"))
-//                list.add(auction);
-//        } catch (Exception e) {
-//            System.out.println(e.getMessage());
-//        }
-//        return list;
-//    }
     @Override
     public List<AuctionInfo> getAllAuctions(){
         List<AuctionInfo> list = new ArrayList<AuctionInfo>();
